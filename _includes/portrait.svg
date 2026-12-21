@@ -1,0 +1,5 @@
+<svg viewBox="0 0 320 360" class="orbit" aria-hidden="true" width="320" height="360" fill="none">
+  <path d="M49 287C17 316 8 334 17 341C41 360 136 301 169 280M280 164C312 127 320 107 309 100C303 96 296 96 281 101" stroke="currentColor" stroke-width="1.1"/>
+  <path d="M32 316Q34 331 47 332Q34 333 32 348Q30 333 17 332Q30 331 32 316ZM259 8Q261 26 276 27Q261 28 259 46Q257 28 242 27Q257 26 259 8ZM282 39Q283 47 291 48Q283 49 282 57Q281 49 273 48Q281 47 282 39Z" fill="currentColor"/>
+  <circle cx="289" cy="23" r="2.5" fill="currentColor"/>
+</svg>

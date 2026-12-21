@@ -1,0 +1,52 @@
+{% assign profile = site.data.profile -%}
+{% if page.url == "/" %}{% assign home = true %}{% assign root = "" %}{% assign title = profile.seo_title %}{% assign description = profile.description %}{% assign active = 'Home' %}{% else %}{% assign home = false %}{% assign root = "../../" %}{% assign title = page.title | append: " | " | append: profile.name %}{% assign description = page.description %}{% assign active = 'Blog' %}{% endif -%}
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta name="author" content="{{ profile.name | escape }}">
+  <meta name="robots" content="{% if site.preview %}noindex,nofollow{% else %}index,follow,max-image-preview:large{% endif %}">
+  <meta name="theme-color" content="{% if home %}#111c2b{% else %}#ffffff{% endif %}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="{% if home %}website{% else %}article{% endif %}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:image" content="{{ site.url }}/images/earth.webp">
+  <meta property="og:image:alt" content="Earthrise from Apollo 8. NASA / William Anders">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="{{ root }}favicon.svg">
+  <link rel="preload" href="{{ root }}fonts/Lora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ root }}fonts/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ root }}site.css?v=portrait">
+  <script type="application/ld+json">{% if home %}{% include profile.json %}{% else %}{
+    "@context":"https://schema.org","@type":"BlogPosting",
+    "mainEntityOfPage":{{ page.url | prepend:site.url | jsonify }},
+    "headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},
+    "author":{"@type":"Person","@id":"{{ site.url }}/#aritra","name":{{ profile.name | jsonify }},"url":"{{ site.url }}/"}
+  }{% endif %}</script>
+  <noscript><style>.menuBtn,.guideBtn,.round,#showCredits{display:none}@media(max-width:50rem){.top{background:var(--night)}.top nav{display:flex;overflow:auto;gap:1rem;padding:.25rem var(--gutter)}.top nav a{font-size:.93rem;padding:.4rem 0}.intro,.article{margin-top:3rem}html{scroll-padding-top:7rem}}</style></noscript>
+  <script defer src="{{ root }}site.js"></script>
+</head>
+<body class="{% if home %}landing{% else %}reading{% endif %}{% if profile.alpana %} bengal{% endif %}{% if profile.scroll_sky == false %} still{% endif %}">
+  <a class="skip" href="#main">Skip to content</a>
+  {% include header.html %}
+  <main id="main">{{ content }}</main>
+  <footer><div class="wrap">
+    <span>© {{ site.time | date: "%Y" }} {{ profile.name | escape }}</span>
+    <div class="links"><button id="showCredits" aria-haspopup="dialog">Image credits</button><a target="_blank" rel="noopener noreferrer" href="{{ profile.github | escape }}">GitHub</a></div>
+  </div></footer>
+  <dialog id="credits" aria-labelledby="creditTitle">
+    <button data-dismiss aria-label="Close" class="round">{% include close.svg %}</button>
+    <div class="guideBody"><h2 id="creditTitle">Image credits</h2>
+      <p><strong>Milky Way over ALMA</strong><br><a href="https://www.eso.org/public/images/potw2036a/">Panorama</a> and <a href="https://www.eso.org/public/images/ann14045a/">vertical sky photograph</a> by ESO/B. Tafreshi (<a href="https://twanight.org/">twanight.org</a>) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Both are resized, cropped to fit the screen and shaded for readability.</p>
+      <p>Gallery images are optimised for the web and may be cropped in previews.</p>
+      {% for photo in site.data.photos %}<p><strong>{{ photo.name | escape }}</strong><br>{% include credit.html %}</p>{% endfor %}
+    </div>
+  </dialog>
+</body>
+</html>

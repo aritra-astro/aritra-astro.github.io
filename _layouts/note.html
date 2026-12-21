@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<article class="article">
+  <a class="read" href="../../#blog">All notes</a>
+  <div class="label">{{ page.subject | escape }}</div>
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.paragraphs %}
+    {% for line in page.paragraphs %}
+      <p>{{ line | escape }}</p>
+      {% if page.calculator_after == forloop.index %}{% include frequency.html %}{% endif %}
+    {% endfor %}
+  {% else %}
+    {{ content }}
+  {% endif %}
+  {% if page.reference %}<a class="more" href="{{ page.reference | escape }}">{{ page.reference_title | escape }}</a>{% endif %}
+  <div class="postEnd"><a href="../../#blog">All notes</a><a href="../../#contact">Get in touch</a></div>
+</article>

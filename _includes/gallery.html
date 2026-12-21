@@ -1,0 +1,24 @@
+{% for photo in site.data.photos %}
+<figure data-album="{{ photo.album | escape }}">
+  <a class="frame" aria-label="View {{ photo.name | escape }}" aria-haspopup="dialog" href="{{ photo.file | escape }}"><img loading="lazy" src="{{ photo.small | escape }}" decoding="async" alt="{{ photo.alt | escape }}"></a>
+  <figcaption><h3>{{ photo.name | escape }}</h3><span>{{ photo.instrument | escape }}</span>{% if photo.credits.size > 1 %}<div class="credit">{% include credit.html %}</div>{% endif %}</figcaption>
+  <template><div class="photoCaption"><div class="label">{{ photo.instrument | escape }}</div><h3 id="openedTitle">{{ photo.name | escape }}</h3><p>{{ photo.description | escape }}</p><small>Image credit · {% include credit.html %}</small></div></template>
+</figure>
+{% endfor %}
+{% comment %}An additional album is just gallery/Folder name/Photo name.jpg. No external requests or plugins.{% endcomment %}
+{% assign allowed = ".jpg,.jpeg,.png,.webp,.avif" | split: "," %}
+{% assign files = site.static_files | sort: 'path' %}
+{% for file in files %}
+{% assign parts = file.path | split: "/" %}
+{% assign extension = file.extname | downcase %}
+{% if parts.size == 4 and parts[1] == "gallery" and allowed contains extension %}
+  {% assign album = parts[2] | replace: "_", " " | replace: "-", " " | strip %}
+  {% assign caption = file.basename | replace: "_", " " | replace: "-", " " | strip %}
+  {% capture photo_path %}gallery/{{ parts[2] | url_encode | replace: "+", "%20" }}/{{ file.name | url_encode | replace: "+", "%20" }}{% endcapture %}
+  <figure data-album="{{ album | escape }}">
+    <a class="frame" aria-label="View {{ caption | escape }}" aria-haspopup="dialog" href="{{ photo_path }}"><img loading="lazy" decoding="async" alt="{{ caption | escape }}" src="{{ photo_path }}"></a>
+    <figcaption><h3>{{ caption | escape }}</h3></figcaption>
+    <template><div class="photoCaption"><div class="label">{{ album | escape }}</div><h3 id="openedTitle">{{ caption | escape }}</h3></div></template>
+  </figure>
+{% endif %}
+{% endfor %}

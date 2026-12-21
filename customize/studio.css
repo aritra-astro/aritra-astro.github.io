@@ -1,0 +1,66 @@
+#studio, .editing > *:not(#studio):not(#feedback):not(script), .editing #draftActions { display:none }
+.editing #studio { display:block }
+.editing { background:#f9faf9; color:#152b40 }
+#studio { --accent:#185368; --rule:#cfdae0; --body:#3a4d58; --muted:#475d6b; --ink:#122c40 }
+.studioBar { background:#0c1c31; color:white }
+.studioBar .rail, .studioBottom .rail, .studioMain { width:min(100% - 2.4rem,42rem); margin:auto }
+.rail,.fileOptions,.identity, #draftActions { display:flex; align-items:center; gap:.8rem }
+.studioBar .rail { justify-content:space-between; min-height:4rem; font-size:.91rem }
+.studioBar a { color:white; text-decoration:underline; text-underline-offset:.25em }
+.identity { font-weight:700; gap:.5rem; font-size:1.05rem; letter-spacing:-.025em }
+.identity span { color:#ffda9e; font-size:1.5rem }
+.studioMain { padding:2.6rem 0 7.5rem }
+.studioMain h1 { font-size:clamp(1.84rem,5.4vw,2.5rem); margin-bottom:.75rem; color:var(--ink) }
+.studioMain h2 { font-size:1.45rem; margin:1.7rem 0 .75rem; color:var(--ink) }
+#studio p { font-size:1rem; line-height:1.55 }
+.fileOptions { flex-wrap:wrap; gap:.25rem 1.45rem; margin:.75rem 0 1rem }
+.studioLink { color:var(--accent); font-size:.95rem; padding:.5rem 0; cursor:pointer; text-decoration:underline; text-underline-offset:.25em }
+.fileOptions input { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.fileOptions:focus-within label { outline:2px solid #386477; outline-offset:4px }
+#importStatus:not(:empty) { margin-bottom:1rem; color:var(--accent) }
+#studio details { border-top:1px solid var(--rule) }
+#studio details:last-child { border-bottom:1px solid var(--rule) }
+#studio summary { list-style:none; display:flex; align-items:center; justify-content:space-between; padding:.92rem 0; cursor:pointer; font-size:1.1rem; font-weight:700 }
+#studio summary::-webkit-details-marker { display:none }
+#studio summary::after { content:"+"; font-weight:400; line-height:1; font-size:1.6rem }
+#studio [open] summary::after { content:"−" }
+.fields, .pair { display:grid; gap:1rem; min-width:0 }
+.fields { padding:.25rem 0 1.55rem }
+.pair { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.fields label { min-width:0; display:block; font-size:.96rem; font-weight:700 }
+.fields label span,.fields label small { display:block; font-size:.94rem; color:var(--muted); font-weight:400 }
+.fields input:not([type=checkbox]), .fields textarea { border:1px solid #adbec7; border-radius:.35rem; display:block; background:#fff; color:#162535; width:100%; max-width:100%; min-height:2.8rem; margin-top:.32rem; font:400 1rem/1.5 "DM Sans",Arial,sans-serif; padding:.6rem .75rem; resize:vertical }
+.fields label.setting { display:flex; align-items:flex-start; gap:.8rem; min-height:3rem; cursor:pointer }
+.setting input { margin-top:.18rem; width:1.25rem; height:1.25rem; accent-color:var(--accent) }
+.setting b { color:var(--ink); font-size:1rem }
+#studio code { overflow-wrap:anywhere; font-size:.9em; color:#224363; background:#e8eff2; padding:0 .12em }
+.studioBottom { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--rule); padding:.75rem 0 calc(.75rem + env(safe-area-inset-bottom,0px)) }
+.studioBottom .rail { gap:.6rem }
+.studioBtn { padding:.6rem 1.05rem; line-height:1.24; border-radius:.38rem; background:#edf3f5; color:#143b4c; font-weight:700; font-size:1rem; min-height:2.85rem }
+.studioBtn.primary { background:#174659; color:#fff }
+.studioBtn:hover { background:#cde0e9; color:#0b2131 }
+#draftActions { position:fixed; right:1.05rem; bottom:calc(1rem + env(safe-area-inset-bottom,0px)); padding:.4rem; background:#fff; border:1px solid #b8c4ca; box-shadow:0 4px 30px #08172f26; z-index:4; border-radius:.64rem }
+body:not(.editing) footer { padding-bottom:6rem }
+#feedback { position:fixed; z-index:8; bottom:calc(5.8rem + env(safe-area-inset-bottom,0px)); left:50%; transform:translateX(-50%); width:max-content; max-width:92%; padding:.7rem 1.1rem; background:#0c1c31; color:white; border-radius:.4rem; font-size:1rem }
+@media(max-width:36rem) {
+  .studioMain { padding-top:1.55rem }
+  .pair { grid-template-columns:minmax(0,1fr) }
+  .studioBtn { font-size:.9rem; padding:.6rem .65rem }
+  .studioBottom .rail { gap:.38rem; width:calc(100% - 1.3rem) }
+  .studioBottom .studioBtn { flex:auto }
+  #draftActions { right:.7rem; gap:.4rem }
+}
+
+#look { position:fixed; inset:0; width:100%; height:100%; border:0; background:#fff }
+#studio .fields p a, #studio .help a, #copyProfile { color:var(--accent); text-underline-offset:.2em; text-decoration:underline }
+.fields select { width:100%; font:inherit; font-weight:400; padding:.7rem .5rem; color:#162535; border:1px solid #adbec7; background:#fff; border-radius:.35rem }
+.fields [readonly] { opacity:.75 }
+.studioBtn { display:inline-flex; align-items:center; justify-content:center; text-align:center }
+#studio :is(input,textarea,select) { font-size:1rem }
+#studio .fields, #studio .fields > *, #studio .pair > * { min-width:0 }
+#studio .help p + p { margin-top:.9rem }
+.studioMain { overflow-wrap:anywhere }
+.studioBottom { z-index:4 }
+#studio .studioBottom .studioBtn { min-width:0 }
+#copyProfile { font:inherit }
+@media (max-width:24rem) { .studioBottom .studioBtn { padding-inline:.35rem } }

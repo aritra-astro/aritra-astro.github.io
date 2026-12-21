@@ -1,0 +1,62 @@
+- album: Deep sky
+  name: Cosmic Cliffs
+  instrument: James Webb Space Telescope
+  description: The edge of NGC 3324 looks like a mountain range. Webb’s infrared view reveals young stars forming in the dust along this ridge.
+  alt: A ridge of amber gas and dust beneath a blue field of stars
+  file: images/carina.webp
+  small: images/carina-sm.webp
+  credits:
+  - by: NASA, ESA, CSA, and STScI
+    url: https://esawebb.org/images/weic2205a/
+  - by: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+- album: Solar system
+  name: Saturn’s rings
+  instrument: Cassini
+  description: Look just below the rings where they cross Saturn. The dark bands are shadows the rings cast on the planet’s atmosphere.
+  alt: A pale gold Saturn and its rings against black space
+  file: images/saturn.webp
+  small: images/saturn-sm.webp
+  credits:
+  - by: NASA/JPL/Space Science Institute
+    url: https://images.nasa.gov/details/PIA11141
+- album: Deep sky
+  name: The Whirlpool Galaxy
+  instrument: Hubble Space Telescope
+  description: Follow the pink knots along the spiral arms of Messier 51. They mark regions where new stars are forming. Its smaller companion lies at the end of one arm.
+  alt: The spiral arms of M51 sweep towards a smaller companion galaxy
+  file: images/galaxy.webp
+  small: images/galaxy-sm.webp
+  credits:
+  - by: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA)
+    url: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/
+- album: Solar system
+  name: Earthrise
+  instrument: Apollo 8
+  description: On 24 December 1968, William Anders photographed Earth from lunar orbit. The grey foreground belongs to the world we usually see from the other side of the picture.
+  alt: A blue and white Earth above the grey lunar horizon
+  file: images/earth.webp
+  small: images/earth-sm.webp
+  credits:
+  - by: NASA / William Anders
+    url: https://science.nasa.gov/resource/image-earthrise/
+- album: Deep sky
+  name: The Helix Nebula
+  instrument: Spitzer Space Telescope
+  description: A dying star shed its outer layers to form this nebula. In Spitzer’s infrared view, a tiny white point at the centre marks the stellar core left behind.
+  alt: A blue-green ring of gas around the deep red centre of the Helix Nebula
+  file: images/helix.webp
+  small: images/helix-sm.webp
+  credits:
+  - by: NASA/JPL-Caltech/Univ. of Arizona
+    url: https://www.jpl.nasa.gov/images/pia09178-comets-kick-up-dust-in-helix-nebula/
+- album: Solar system
+  name: Sunset on Mars
+  instrument: Curiosity
+  description: Curiosity watched this sunset from Gale Crater in April 2015. Fine dust in the Martian atmosphere scatters blue light into the part of the sky near the Sun.
+  alt: A blue glow surrounds the setting Sun above a low ridge on Mars
+  file: images/mars.webp
+  small: images/mars-sm.webp
+  credits:
+  - by: NASA/JPL-Caltech/MSSS/Texas A&M Univ.
+    url: https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/

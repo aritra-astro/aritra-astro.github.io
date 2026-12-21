@@ -1,0 +1,115 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Edit website · aritra-astro</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css?v=portrait">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="studio.js"></script>
+</head>
+<body class="editing">
+<iframe hidden id="look" title="Preview of your draft"></iframe>
+<div id="studio">
+  <div class="studioBar"><div class="rail"><div class="identity"><span aria-hidden="true">✦</span> aritra-astro</div><a href="../">View website</a></div></div>
+  <div class="studioMain">
+    <h1>Personalise your page</h1>
+    <p>Edit the published text and preview your changes. Choose <b>Save profile</b>, then <b>Upload profile</b> to send <code>profile.yml</code> to GitHub. Select <b>Commit changes</b> to publish. Only a repository editor can publish.</p>
+    <div class="fileOptions">
+      <label class="studioLink" for="uploadProfile">Open saved profile</label>
+      <input id="uploadProfile" type="file" accept=".yml,.yaml" />
+      <a class="studioLink" target="_blank" rel="noopener" href="https://github.com/aritra-astro/aritra-astro.github.io#readme">Editing guide ↗</a>
+    </div>
+    <p id="importStatus" role="status"></p>
+    <noscript>Please enable JavaScript to edit this website.</noscript>
+    <form id="draft">
+      <details data-part="home"><summary>Home</summary>
+        <div class="fields">
+          <label>Greeting<input name="greeting" required></label>
+          <label>Your name<input name="name" required></label>
+          <div class="pair"><label>Degree<input name="degree" required></label><label>Institution<input name="institute" required></label></div>
+          <label>Opening lines<textarea name="intro" rows="3" required></textarea></label>
+        </div>
+      </details>
+      <details data-part="about" open><summary>About me</summary>
+        <div class="fields">
+          <label>Heading<input name="about_heading" required></label>
+          <label>Biography<span>Leave a blank line between paragraphs. Add as many as you like.</span><textarea name="about" rows="10" required></textarea></label>
+          <p><a target="_blank" rel="noopener" href="https://github.com/aritra-astro/aritra-astro.github.io/upload/main/images">Upload a new portrait</a> as a vertical WebP photograph named <code>aritra-mondal.webp</code>.</p>
+        </div>
+      </details>
+      <details data-part="home"><summary>Appearance</summary>
+        <div class="fields">
+          <label class="setting"><input name="alpana" type="checkbox"><span><b>Bengali alpana</b><small>Try a lotus motif and warm terracotta accents.</small></span></label>
+          <label class="setting"><input name="scroll_sky" type="checkbox"><span><b>Gentle sky movement</b><small>Moves only while scrolling and respects reduced motion.</small></span></label>
+        </div>
+      </details>
+      <details data-part="gallery"><summary>Gallery and CV</summary>
+        <div class="fields">
+          <label>Gallery introduction<textarea name="gallery_intro" rows="3"></textarea></label>
+          <label>CV introduction<textarea name="cv_intro" rows="3"></textarea></label>
+          <p><a target="_blank" rel="noopener" href="https://github.com/aritra-astro/aritra-astro.github.io/tree/main/gallery">Open the gallery folder</a> and choose <b>Add file → Create new file</b>. Type an album name followed by <code>/README.md</code>, add a description and commit. Open that folder, choose <b>Add file → Upload files</b> and commit your photos. Each filename becomes its caption.</p>
+          <p><a target="_blank" rel="noopener" href="https://github.com/aritra-astro/aritra-astro.github.io/upload/main">Upload a new CV</a> named <code>CV_Aritra.pdf</code>. Check it for private details before publishing.</p>
+        </div>
+      </details>
+      <details data-part="contact"><summary>Contact</summary>
+        <div class="fields">
+          <label>Invitation<textarea name="contact" rows="4"></textarea></label>
+          <label>Location<input name="location"></label>
+          <div class="pair"><label>Academic email<input type="email" name="academic" required></label><label>Personal email<input type="email" name="personal" required></label></div>
+          <label>LinkedIn profile<input type="url" name="linkedin" pattern="https://(www[.])?linkedin[.]com/in/.+" required></label>
+          <label>GitHub profile<input type="url" name="github" pattern="https://github[.]com/.+" required></label>
+        </div>
+      </details>
+      <details data-part="home"><summary>Search and sharing</summary>
+        <div class="fields"><label>Page title<input name="seo_title" required></label><label>Page description<textarea name="description" rows="3" required></textarea></label></div>
+      </details>
+    </form>
+    <details id="posts">
+      <summary>Blog posts</summary>
+      <form id="postForm" class="fields">
+        <p>Posts are saved separately from your profile. Leave a blank line between paragraphs.</p>
+        <label>Choose a post<select id="whichPost"><option value="">New post</option></select></label>
+        <label>Title<input id="headline" required></label>
+        <label>Topic<input id="subject" required></label>
+        <label>Summary for the homepage<textarea rows="3" id="summary" required></textarea></label>
+        <label>Article<textarea id="story" rows="12" required></textarea></label>
+        <label>Link name<span>Use lowercase English letters, numbers and hyphens. Existing links stay the same.</span><input id="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="a-night-under-the-stars"></label>
+        <label>Further reading link (optional)<input type="url" pattern="https://.+" id="source"></label>
+        <label>Link text (optional)<input id="caption"></label>
+        <div class="fileOptions"><button type="submit" class="studioBtn primary">Save post</button><a class="studioBtn" target="_blank" rel="noopener" href="https://github.com/aritra-astro/aritra-astro.github.io/upload/main/_notes">Upload post</a></div>
+        <p id="postStatus" role="status">Upload the saved .md file and choose <b>Commit changes</b>. Keep its exact name to preserve the post’s address.</p>
+      </form>
+    </details>
+    <section class="help">
+      <h2>Publishing your profile</h2>
+      <p>Keep the filename <code>profile.yml</code>. If your browser adds a number, remove it before uploading. Save a copy before you leave this page. You can open that file later to resume your draft.</p>
+      <p>You can also <button type="button" id="copyProfile">Copy profile</button> and <a target="_blank" rel="noopener" href="https://github.com/aritra-astro/aritra-astro.github.io/edit/main/_data/profile.yml">open the file on GitHub</a>. Select all its text, paste and commit.</p>
+      <p>After each upload, <a target="_blank" rel="noopener" href="https://github.com/aritra-astro/aritra-astro.github.io/actions">check the Pages build</a>. Refresh the website once it finishes.</p>
+    </section>
+  </div>
+  <div class="studioBottom"><div class="rail">
+    <button type="button" class="studioBtn primary" id="apply">Preview</button>
+    <button type="button" class="studioBtn" id="save">Save profile</button>
+    <a class="studioBtn" target="_blank" rel="noopener" href="https://github.com/aritra-astro/aritra-astro.github.io/upload/main/_data">Upload profile</a>
+  </div></div>
+</div>
+<div id="draftActions"><button class="studioBtn primary" id="edit">Edit page</button><button class="studioBtn" id="saveAgain">Save profile</button></div>
+<div id="feedback" hidden role="status"></div>
+
+<div id="original" hidden>{{ site.data.profile | jsonify | escape }}</div>
+<div id="articles" hidden>
+{% for note in site.notes %}{% if note.paragraphs %}
+  <div data-file="{{ note.path | split: '/' | last | escape }}" data-title="{{ note.title | escape }}"
+    data-subject="{{ note.subject | escape }}" data-order="{{ note.order | escape }}"
+    data-description="{{ note.description | escape }}" data-link="{{ note.reference | escape }}"
+    data-caption="{{ note.reference_title | escape }}" data-calc="{{ note.calculator_after | escape }}">{{ note.paragraphs | jsonify | escape }}</div>
+{% endif %}{% endfor %}
+</div>
+</body>
+</html>

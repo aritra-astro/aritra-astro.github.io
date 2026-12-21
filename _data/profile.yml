@@ -1,0 +1,37 @@
+# Welcome
+name: Aritra Mondal
+greeting: Hello, my fellow learners!
+degree: M.Sc. Astronomy
+institute: IIT Indore
+intro: What can a faint glimmer of light or a ripple in spacetime tell us about the history of the Universe?
+
+# About me. Add one more line starting with a dash for each new paragraph.
+about_heading: About me
+portrait: images/aritra-mondal.webp
+about:
+  - I grew up in Ruppur, a village near Santiniketan in West Bengal. After Class X at Kamarpukur Ramakrishna Mission Multipurpose School and Class XII at Arambagh High School, I returned to Santiniketan for my B.Sc. (Honours) in Physics at Visva-Bharati University.
+  - I’m now pursuing an M.Sc. in Astronomy in the Department of Astronomy, Astrophysics and Space Engineering at IIT Indore. In my second year, I look forward to working full-time on a research project with a faculty mentor.
+  - I’m drawn to observational astronomy and cosmology, and I’m exploring radio astronomy and gravitational waves. When I see a faint feature in a spectrum, my first question is whether it came from the sky or the instrument.
+  - Away from my desk, I enjoy football, indoor games, travelling, music and cooking.
+
+# Appearance. Set either option to true or false.
+alpana: false
+scroll_sky: true
+
+# Gallery and CV
+gallery_intro: A few of my favourite views from spacecraft and telescopes. Open a photograph to see the full frame and its story.
+cv_intro: My education, laboratory work and experience with astronomical data, from fitting noisy images in Python to modelling fluid instabilities in PLUTO.
+cv_file: CV_Aritra.pdf
+
+# Contact
+location: Indore, India
+contact: I’d love to hear from students, teachers, researchers and anyone curious about the night sky. Write to me about a question you’re exploring, an astronomy talk or a possible collaboration.
+emails:
+  academic: msc2603121002@iiti.ac.in
+  personal: aritramondal964@gmail.com
+linkedin: https://www.linkedin.com/in/aritra-mondal-916813457/
+github: https://github.com/aritra-astro
+
+# Search and social previews
+seo_title: Aritra Mondal | M.Sc. Astronomy at IIT Indore · aritra-astro
+description: Aritra Mondal, M.Sc. Astronomy student at IIT Indore, exploring observational astronomy, cosmology, radio astronomy and gravitational waves.

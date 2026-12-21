@@ -1,0 +1,26 @@
+title: aritra-astro
+url: "https://aritra-astro.github.io"
+baseurl: ""
+author: Aritra Mondal
+lang: en-IN
+timezone: Asia/Kolkata
+preview: false
+collections:
+  notes:
+    output: true
+    permalink: /blog/:name/
+defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+      order: 0
+exclude:
+  - README.md
+  - gallery/README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
